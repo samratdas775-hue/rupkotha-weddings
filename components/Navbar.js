@@ -72,6 +72,25 @@ export default function Navbar({ user, isAdmin, t, lang }) {
         <nav className="hidden items-center gap-1 lg:flex">
           {visible.map((l) => {
             const active = pathname === l.href || pathname.startsWith(l.href + "/");
+            if (l.href === "/browse") {
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`ml-1 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[0.95rem] font-bold shadow-card transition ${
+                    active
+                      ? "bg-maroon-dark text-cream ring-2 ring-gold/60 ring-offset-2 ring-offset-cream"
+                      : "bg-maroon text-cream hover:-translate-y-0.5 hover:bg-maroon-dark hover:shadow-pop"
+                  }`}
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.8-3.8" />
+                  </svg>
+                  {l.label}
+                </Link>
+              );
+            }
             return (
               <Link
                 key={l.href}
@@ -88,13 +107,14 @@ export default function Navbar({ user, isAdmin, t, lang }) {
           })}
           <Link
             href="/premium"
-            className={`rounded-full px-3.5 py-2 text-sm font-medium transition ${
+            className={`ml-1 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[0.95rem] font-bold text-ink shadow-card transition ${
               pathname.startsWith("/premium")
-                ? "bg-maroon text-cream"
-                : "text-ink-soft hover:bg-ink/6 hover:text-ink"
+                ? "bg-gradient-to-br from-[#d4ad2e] to-[#a87c13] ring-2 ring-maroon/40 ring-offset-2 ring-offset-cream"
+                : "bg-gradient-to-br from-[#e3bd48] to-[#c9a227] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-pop"
             }`}
           >
-            ★ {t?.footer?.premium || "Premium"}
+            <span className="text-[1.05rem] leading-none">★</span>
+            {t?.footer?.premium || "Premium"}
           </Link>
           {isAdmin && (
             <Link
@@ -165,21 +185,36 @@ export default function Navbar({ user, isAdmin, t, lang }) {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
-                  pathname === l.href ? "bg-maroon text-cream" : "text-ink-soft hover:bg-ink/6"
-                }`}
+                className={
+                  l.href === "/browse"
+                    ? `inline-flex items-center gap-2 rounded-xl px-4 py-3 text-base font-bold shadow-card ${
+                        pathname === l.href ? "bg-maroon-dark text-cream" : "bg-maroon text-cream"
+                      }`
+                    : `rounded-lg px-3 py-2.5 text-sm font-medium ${
+                        pathname === l.href ? "bg-maroon text-cream" : "text-ink-soft hover:bg-ink/6"
+                      }`
+                }
               >
+                {l.href === "/browse" && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.8-3.8" />
+                  </svg>
+                )}
                 {l.label}
               </Link>
             ))}
             <Link
               href="/premium"
               onClick={() => setOpen(false)}
-              className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
-                pathname.startsWith("/premium") ? "bg-maroon text-cream" : "text-ink-soft hover:bg-ink/6"
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-3 text-base font-bold text-ink shadow-card ${
+                pathname.startsWith("/premium")
+                  ? "bg-gradient-to-br from-[#d4ad2e] to-[#a87c13]"
+                  : "bg-gradient-to-br from-[#e3bd48] to-[#c9a227]"
               }`}
             >
-              ★ {t?.footer?.premium || "Premium"}
+              <span className="text-lg leading-none">★</span>
+              {t?.footer?.premium || "Premium"}
             </Link>
             {isAdmin && (
               <Link
