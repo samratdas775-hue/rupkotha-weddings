@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* ── Rupkotha design tokens ─────────────────────────────────────────── */
+@theme {
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-bengali: var(--font-noto-bengali), "Noto Serif Bengali", serif;
+
+  --color-ink: #2b1720;
+  --color-ink-soft: #5d4750;
+  --color-cream: #fdf9f3;
+  --color-parchment: #f6eee1;
+  --color-maroon: #7b1e3c;
+  --color-maroon-dark: #56122a;
+  --color-maroon-light: #a13a5c;
+  --color-blush: #f3e2e6;
+  --color-gold: #c9a227;
+  --color-gold-light: #e9cf78;
+  --color-sage: #3d6b52;
+  --color-sage-light: #e3efe7;
+
+  --shadow-card: 0 1px 3px rgba(43, 23, 32, 0.06), 0 12px 30px rgba(43, 23, 32, 0.07);
+  --shadow-pop: 0 4px 12px rgba(43, 23, 32, 0.1), 0 24px 60px rgba(43, 23, 32, 0.14);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.bengali {
+  font-family: var(--font-bengali);
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+/* Subtle gold dot motif used on heroes */
+.bg-motif {
+  background-image: radial-gradient(rgba(201, 162, 39, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-motif-dark {
+  background-image: radial-gradient(rgba(233, 207, 120, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.625rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-maroon);
+  color: var(--color-cream);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-maroon-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(123, 30, 60, 0.28);
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-gold), #b8860b);
+  color: #2b1720;
+}
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  border: 1.5px solid var(--color-maroon);
+  color: var(--color-maroon);
+  background: transparent;
+}
+.btn-outline:hover:not(:disabled) {
+  background: rgba(123, 30, 60, 0.07);
+}
+.btn-ghost {
+  color: var(--color-ink-soft);
+  background: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(43, 23, 32, 0.06);
+  color: var(--color-ink);
+}
+.btn-sm {
+  padding: 0.375rem 0.9rem;
+  font-size: 0.8125rem;
+}
+.btn-lg {
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid rgba(43, 23, 32, 0.08);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-pop);
+}
+
+/* ── Forms ──────────────────────────────────────────────────────────── */
+.label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1.5px solid rgba(43, 23, 32, 0.16);
+  background: #fff;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-maroon);
+  box-shadow: 0 0 0 3px rgba(123, 30, 60, 0.12);
+}
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.6;
+}
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235d4750' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.2rem;
+}
+
+/* ── Badges & chips ─────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-premium {
+  background: linear-gradient(135deg, var(--color-gold), #b8860b);
+  color: #2b1720;
+}
+.badge-verified {
+  background: var(--color-sage-light);
+  color: var(--color-sage);
+}
+.badge-pending {
+  background: #fdf1d8;
+  color: #8a6d1f;
+}
+.badge-rejected {
+  background: #fbe3e3;
+  color: #a02c2c;
+}
+.badge-maroon {
+  background: var(--color-blush);
+  color: var(--color-maroon);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  background: var(--color-parchment);
+  border: 1px solid rgba(43, 23, 32, 0.08);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+
+/* ── Layout helpers ─────────────────────────────────────────────────── */
+.container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-maroon);
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────── */
+.tab {
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  transition: all 0.15s ease;
+}
+.tab:hover {
+  background: rgba(43, 23, 32, 0.06);
+}
+.tab-active {
+  background: var(--color-maroon);
+  color: var(--color-cream);
+}
+.tab-active:hover {
+  background: var(--color-maroon-dark);
+}
+
+/* ── Wizard progress ────────────────────────────────────────────────── */
+.wizard-dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(43, 23, 32, 0.08);
+  color: var(--color-ink-soft);
+  transition: all 0.2s ease;
+}
+.wizard-dot-active {
+  background: var(--color-maroon);
+  color: var(--color-cream);
+  box-shadow: 0 0 0 4px rgba(123, 30, 60, 0.16);
+}
+.wizard-dot-done {
+  background: var(--color-sage);
+  color: #fff;
+}
+
+/* ── Misc ───────────────────────────────────────────────────────────── */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.55), transparent);
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(201, 162, 39, 0.7);
+}
+
+/* Range inputs (filters) */
+input[type="range"] {
+  accent-color: var(--color-maroon);
+}
