@@ -3,8 +3,10 @@ import { getCurrentContext } from "@/lib/auth";
 import { queryProfiles } from "@/lib/query";
 import { socialState } from "@/lib/social";
 import { getT } from "@/lib/i18n";
+import { getViewerGender, oppositeGender } from "@/lib/viewer";
 import ProfileCard from "@/components/ProfileCard";
 import BrowseFilters from "@/components/BrowseFilters";
+import GenderChooser from "@/components/GenderChooser";
 
 export const metadata = {
   title: "Browse Profiles",
@@ -18,11 +20,22 @@ export default async function BrowsePage({ searchParams }) {
   const t = await getT();
   const b = t.browse;
 
-  const { items, total, page, pages } = queryProfiles(sp);
+  // Who's browsing: URL (from the landing CTAs) → saved cookie → own profile.
+  const urlViewer = sp.viewer === "female" || sp.viewer === "male" ? sp.viewer : null;
+  const viewerGender = urlViewer ?? (await getViewerGender()) ?? myProfile?.gender ?? null;
+
+  // Show only the opposite gender unless an explicit filter was chosen.
+  const effective = { ...sp };
+  if (!effective.gender) {
+    const opposite = oppositeGender(viewerGender);
+    if (opposite) effective.gender = opposite;
+  }
+
+  const { items, total, page, pages } = queryProfiles(effective);
   const { interests, shortlisted } = socialState(myProfile?.id, items.map((p) => p.id));
 
-  const hasFilters = ["q", "gender", "ageMin", "ageMax", "city", "community", "religion", "education", "maritalStatus", "diet"]
-    .some((k) => sp[k]);
+  const hasFilters = ["q", "ageMin", "ageMax", "city", "community", "religion", "education", "maritalStatus", "diet"]
+    .some((k) => sp[k]) || !!effective.gender;
 
   return (
     <div className="container-page py-10">
@@ -45,7 +58,12 @@ export default async function BrowsePage({ searchParams }) {
         )}
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[270px_1fr]">
+      {/* gender-first chooser */}
+      <div className="mt-8">
+        <GenderChooser viewerGender={viewerGender} currentGender={effective.gender ?? null} />
+      </div>
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[270px_1fr]">
         {/* filters */}
         <aside>
           <BrowseFilters values={sp} resultCount={total} />

@@ -54,15 +54,21 @@ export default async function HomePage() {
             <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/75 md:text-lg">
               {hero.sub}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/register" className="btn btn-gold btn-lg">
                 {hero.cta1}
               </Link>
               <Link
-                href="/browse"
+                href={`/api/viewer?gender=female&back=${encodeURIComponent("/browse")}`}
                 className="btn btn-lg border border-cream/35 text-cream hover:bg-cream/10"
               >
-                {hero.cta2}
+                👰 {hero.asBride}
+              </Link>
+              <Link
+                href={`/api/viewer?gender=male&back=${encodeURIComponent("/browse")}`}
+                className="btn btn-lg border border-cream/35 text-cream hover:bg-cream/10"
+              >
+                🤵 {hero.asGroom}
               </Link>
             </div>
             <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-cream/15 pt-6">
