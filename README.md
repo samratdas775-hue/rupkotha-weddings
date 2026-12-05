@@ -23,6 +23,22 @@ store (swappable for SQLite/Postgres later).
 | **Premium membership** | Free / Gold / Family plans, demo checkout, priority placement + gold badge; admins can also toggle it |
 | **বাংলা / EN toggle** | Full UI translation (navbar, landing, auth, browse, footer) with a one-click language switch |
 
+## Deployment
+
+**Live:** https://rupkotha-weddings-production.up.railway.app
+**GitHub:** https://github.com/samratdas775-hue/rupkotha-weddings
+
+Hosted on **Railway** with a persistent volume mounted at `/data`
+(`RUPKOTHA_DATA_DIR=/data`) so `db.json` and uploaded photos survive deploys.
+Redeploy from this directory with:
+
+```bash
+railway up -y        # requires railway login
+```
+
+To use a custom domain: `railway domain your-domain.com`, then add the DNS
+records Railway prints at your registrar.
+
 ## Quick start
 
 ```bash
