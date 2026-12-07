@@ -183,7 +183,16 @@ export default function Wizard({ existing, welcome = false }) {
     }
   }
 
-  const heights = heightOptions(145, 195);
+  // Short curated list, plus any non-standard saved values so editing an
+  // existing profile never blanks out its height.
+  const baseHeights = heightOptions(145, 195);
+  const savedHeights = [form.height, prefs.heightMin, prefs.heightMax]
+    .map(Number)
+    .filter((n) => n && !baseHeights.some((h) => h.value === n));
+  const heights = [
+    ...baseHeights,
+    ...savedHeights.map((cm) => ({ value: cm, label: fmtHeight(cm) })),
+  ].sort((a, b) => a.value - b.value);
   const age = ageFromDob(form.dob);
 
   return (
