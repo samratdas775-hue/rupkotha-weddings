@@ -186,13 +186,11 @@ export default function Wizard({ existing, welcome = false }) {
   // Short curated list, plus any non-standard saved values so editing an
   // existing profile never blanks out its height.
   const baseHeights = heightOptions(145, 195);
-  const savedHeights = [form.height, prefs.heightMin, prefs.heightMax]
-    .map(Number)
-    .filter((n) => n && !baseHeights.some((h) => h.value === n));
-  const heights = [
-    ...baseHeights,
-    ...savedHeights.map((cm) => ({ value: cm, label: fmtHeight(cm) })),
-  ].sort((a, b) => a.value - b.value);
+  const savedHeights = [form.height, prefs.heightMin, prefs.heightMax].map(Number).filter(Boolean);
+  // Prefer saved values when their label would otherwise duplicate a base one.
+  const byLabel = new Map(baseHeights.map((h) => [h.label, h]));
+  for (const cm of savedHeights) byLabel.set(fmtHeight(cm), { value: cm, label: fmtHeight(cm) });
+  const heights = [...byLabel.values()].sort((a, b) => a.value - b.value);
   const age = ageFromDob(form.dob);
 
   return (
